@@ -1,0 +1,182 @@
+  <!DOCTYPE html>
+<html lang="eng">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-wodth, initial-scale=1.0">
+        <title> main </title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+ <body>
+        <header>
+        <nav>
+            <br>
+        <center>
+        <input type="checkbox" id="burger-toggle" class="burger-toggle">
+        <label for="burger-toggle" class="burger-label">☰ Меню</label>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li ><a href="index.html">Главная</a></li>
+                    <li ><a href="leaderboard.html">Таблица лидеров</a></li>
+                    <li ><a href="credits.html">разработчики</a></li>
+                </ul>
+                
+                <!-- Кнопка "Войти" (показывается, если не авторизован) -->
+                <button id="login-btn" class="login-btn">Зайдите на сайт</button>
+                
+                <!-- Профиль пользователя (показывается, если авторизован) -->
+                <div id="user-menu" class="user-menu" style="display: none;">
+                    <span id="user-display-name" class="user-name">Пользователь</span>
+                    <button id="logout-btn" class="logout-btn-small">Выйти</button>
+                </div>
+
+            </nav>
+        </center>
+        </nav>
+    </header>
+                    <section class="leaderboard-section">
+                <h2>🏆 Таблица рекордов</h2>
+                <div id="admin-content" style="display: none;">
+                    <!-- Форма добавления рекорда -->
+                    <form id="score-form" class="score-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="player-name">Имя игрока:</label>
+                                <input type="text" id="player-name" placeholder="Ваше имя" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="player-score">Очки:</label>
+                                <input type="number" id="player-score" placeholder="1000" min="0" required>
+                            </div>
+                            <br>
+                            <div class="form-group">
+                                <label for="game-title">GENRE:</label>
+                                <select id="game-title" required>
+                                    <option value="">ALL GENRAS</option>
+                                    <option value="Rhythm Game">Rythm  Game</option>
+                                    <option value="JRPG">JRPG</option>
+                                    <option value="platformer">Platformer</option>
+                                    <option value="FPS">FPS</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="score-btn">➕ Добавить</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Фильтр по игре -->
+                <div class="leaderboard-filter">
+                    <label for="leaderboard-game-filter">Фильтр по жанру:</label>
+                    <select id="leaderboard-game-filter">
+                         <option value="">ALL GENRAS</option>
+                            <option value="Rhythm Game">Rythm  Game</option>
+                            <option value="JRPG">JRPG</option>
+                            <option value="platformer">Platformer</option>
+                            <option value="FPS">FPS</option>
+                    </select>
+                </div>
+                
+                <!-- Таблица рекордов -->
+                <div class="leaderboard-table-wrapper">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Место</th>
+                                <th>Игрок</th>
+                                <th>Очки</th>
+                                <th>Игра</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <tr>
+                                <td colspan="4" style="text-align: center;">Загрузка...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <br>
+            <br>
+            <br>
+            <br>
+            <script src="admin.js"></script>
+
+            <script src="script.js"></script>
+
+            <!-- ============================================ -->
+            <!-- ПОДКЛЮЧАЕМ FIREBASE                          -->
+            <!-- ============================================ -->
+            <script type="module">
+                import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+                import { getFirestore } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+                import { getAnalytics } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js';
+                import { getAuth } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+
+                const firebaseConfig = {
+                apiKey: "AIzaSyA2a_6DUxVsWxfWMzrZ8FeI_00PXfmf4Ic",
+                authDomain: "course-63bb3.firebaseapp.com",
+                projectId: "course-63bb3",
+                storageBucket: "course-63bb3.firebasestorage.app",
+                messagingSenderId: "160189681623",
+                appId: "1:160189681623:web:7f4fd88c58e4536e0fc592"
+                };
+
+
+
+
+                const app = initializeApp(firebaseConfig);
+                const db = getFirestore(app);
+                const auth = getAuth(app);
+
+                console.log('✅ Firebase подключен!');
+                console.log('📊 Project ID:', firebaseConfig.projectId);
+                console.log('🔥 Firestore готов!');
+                console.log('🔐 Auth готов!');
+
+
+                    // Делаем db доступной глобально (для отладки)
+                    window.firebaseConfig = firebaseConfig;
+                    window.db = db;
+                    window.auth = auth;
+                    window.firebaseReady = true;
+            </script>
+
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <h1> Для внесения изменений в таблицу пожалуйста зарегистрируйтесь как администратор</h1>
+            <br>
+            <section class="auth-section">
+            <!-- Форма регистрации/входа (скрыта, если пользователь вошёл) -->
+            <div id="auth-forms" class="auth-forms">
+                <h2>Вход </h2>
+                
+                <!-- Форма входа -->
+                <form id="login-form" class="auth-form active">
+                    <div class="form-group">
+                        <label for="login-email">Email:</label>
+                        <input type="email" id="login-email" placeholder="example@mail.ru" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Пароль:</label>
+                        <input type="password" id="login-password" placeholder="••••••" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Войти</button>
+                </form>
+            </div>
+            
+            <!-- Информация о пользователе (показывается после входа) -->
+            <div id="user-info" class="user-info" style="display: none;">
+                <p>Привет, <strong id="user-name">Пользователь</strong>!</p>
+                <p class="user-email" id="user-email"></p>
+                <button id="logout-btn" class="logout-btn">Выйти</button>
+            </div>
+            </section>
+            
+            <BR>
